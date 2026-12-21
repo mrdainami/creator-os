@@ -1,0 +1,14 @@
+{
+ "revision":0,
+ "profile":{"name":"Shop Studio","audience":"Solo shop owners who never know what to post","offer":"A ready-made content calendar for Google Sheets","voice":"Show the result first. Use a real product and keep the language simple.","goal":"Grow my audience","channel":""},
+ "topics":[{"id":"calendar","name":"Content calendars","question":"How can a shop owner plan a week of posts with just one product?","market":"US","state":"snapshot","source":"Semrush","note":"Saved examples · Dec 2026",
+ "keywords":[{"id":"k1","term":"content calendar template","volume":9900,"kd":64,"cpc":6.91},{"id":"k2","term":"how to create a content calendar","volume":1000,"kd":42,"cpc":7.26}],
+ "videos":[{"id":"v1","title":"Plan a Month of Content With Me in ONE Day","author":"Vanessa Lau","views":"58K","age":"4 months","url":"https://youtu.be/kLBTYcMjyRc"},{"id":"v2","title":"How To Create Content Calendar In Google Sheets","author":"Digital Commerce","views":"442","age":"4 months","url":"https://youtu.be/C0US0LgFLK4"}],
+ "take":"A template gets more searches. A tutorial lets a shop owner see the result before deciding whether to download it."}],
+ "ideas":[
+ {"id":"mug","topic":"calendar","title":"One Product, 7 Days of Content","angle":"Challenge","demo":"Film one mug seven ways. Start with the finished week, then fill the calendar on screen.","sources":["k2","v1"],"goal":"Grow my audience","note":"Offer the blank calendar at the end.","saved":true},
+ {"id":"sheet","topic":"calendar","title":"Build Your First Content Calendar in Google Sheets","angle":"Tutorial","demo":"Open a blank Sheet and build the first week together. Add one dropdown to track what’s ready.","sources":["k2","v2"],"goal":"Build trust","note":"Keep the full tutorial free.","saved":false},
+ {"id":"launch","topic":"calendar","title":"How I Plan a Product Launch in One Spreadsheet","angle":"Product demo","demo":"Move a launch date and show exactly which posts change in the template.","sources":["k1","v1"],"goal":"Sell my product","note":"Show what buyers receive.","saved":false}
+ ],
+ "projects":[],"selected":{"topic":"calendar","idea":"mug"},"requests":[],"provider":"Semrush"
+}
