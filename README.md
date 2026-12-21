@@ -1,8 +1,8 @@
-# NamiCut Creator OS
+# Creator OS
 
 Find a YouTube idea for your business, write the script in your voice and take it into NamiCut to record and edit. Creator OS is a free folder you open in Antigravity. It includes instructions for your AI agent and a board that opens in your browser.
 
-**[Download Creator OS for Mac (.zip)](https://github.com/mrdainami/namicut-creator-os/releases/latest/download/Creator-OS.zip)**
+**[Download Creator OS for Mac (.zip)](https://github.com/mrdainami/creator-os/releases/latest/download/Creator-OS.zip)**
 
 You'll need [Antigravity](https://antigravity.google/download/) and [Python 3.9 or newer](https://www.python.org/downloads/macos/). You can start with public YouTube research. Semrush adds Google search data. [NamiCut](https://namicut.tech/) is where you can record and edit. The apps you connect may have separate plans or usage limits.
 

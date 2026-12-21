@@ -1,4 +1,4 @@
-# NamiCut Creator OS
+# Creator OS
 
 For voice, hooks, a chosen idea, scripts or rewrites, also read .agents/skills/creator-os/writing.md. A hook preview is read-only. Only the creator can choose an opening or authorise a Page draft.
 
