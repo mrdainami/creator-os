@@ -8,7 +8,7 @@ with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as package:
     for name in files:
         p=root/name
         assert p.resolve()==p
-        assert '/Users/' not in p.read_text()
+        assert '/Users/' not in p.read_text(encoding="utf-8")
         package.write(p,'Creator OS/'+name)
 with zipfile.ZipFile(out) as package:
     assert package.testzip() is None

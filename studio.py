@@ -3,12 +3,12 @@ import argparse
 import secrets
 import subprocess
 import brandkit
-import fcntl
 import json
 import os
 import re
 import sys
 import tempfile
+import threading
 import uuid
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -77,15 +77,15 @@ def board_file(name):
     return path
 
 def check_db(db):
-    require(not db.parent.is_symlink() and not db.is_symlink(), "Keep the workspace and its data in ordinary local files")
+    require(db.parent.resolve()==db.parent.absolute() and not db.parent.is_symlink() and not db.is_symlink(), "Keep the workspace and its data in ordinary local files")
     if db.exists():
         require(db.is_file() and db.stat().st_nlink==1 and db.stat().st_size<=MAX, "Check the workspace data file")
 
 def read(db):
     check_db(db)
-    sample = json.loads(board_file("sample.json").read_text())
+    sample = json.loads(board_file("sample.json").read_text(encoding="utf-8"))
     if db.exists():
-        d = json.loads(db.read_text())
+        d = json.loads(db.read_text(encoding="utf-8"))
         # An untouched v1 install contains only the factory seed. Leave edited work alone.
         if db.name == "studio.json" and dict(d,revision=0)==sample:
             d = dict(blank(), revision=d["revision"])
@@ -397,9 +397,18 @@ def change(d,action,key,data):
 def commit(db,action,key,data,revision):
     check_db(db)
     db.parent.mkdir(exist_ok=True,parents=True,mode=0o700)
-    require(not (db.parent/".lock").is_symlink(), "Unexpected lock link")
-    with (db.parent/".lock").open("a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
+    lockfile=db.parent/".lock"
+    require(not lockfile.is_symlink() and (not lockfile.exists() or
+            (lockfile.is_file() and lockfile.stat().st_nlink==1)), "Unexpected lock link")
+    # Closing the descriptor releases the OS lock, including on failed writes.
+    with lockfile.open("a+b") as lock:
+        if os.name=="nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
+        else:
+            import fcntl
+            fcntl.flock(lock,fcntl.LOCK_EX)
         d=read(db)
         require(d["revision"]==revision,"A newer edit exists. Refresh and try again.")
         require(isinstance(data,dict),"Expected an object")
@@ -504,7 +513,9 @@ class Board(BaseHTTPRequestHandler):
                 except (OSError,ValueError,KeyError):
                     pass
             return self.sendbody(404,{})
-        if self.path=="/state":return self.sendbody(200,dict(read(self.server.db),kitSupport=True))
+        if self.path=="/state":
+            clear_launch_page(self.server)
+            return self.sendbody(200,dict(read(self.server.db),kitSupport=True))
         self.sendbody(404,{})
 
     def do_POST(self):
@@ -522,13 +533,51 @@ class Board(BaseHTTPRequestHandler):
         self.sendbody(200,result)
 
 
+def clear_launch_page(server):
+    page=getattr(server,"launch_page",None)
+    if page:
+        try:
+            page.unlink(missing_ok=True)
+        except OSError:
+            return  # A browser may still hold the file. Retry on the next refresh.
+        server.launch_page=None
+
+
+def open_board(server,link):
+    if sys.platform=="darwin":
+        result=subprocess.run(["/usr/bin/osascript","-"], input='open location "'+link+'"\n',
+                              text=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        require(result.returncode==0,"Could not open the board. Check your default browser.")
+        return
+    # Pass a temporary private file to the desktop, keeping the key out of process arguments.
+    with tempfile.NamedTemporaryFile(mode="w",encoding="ascii",suffix=".html",delete=False) as page:
+        server.launch_page=Path(page.name)
+        page.write('<!doctype html><meta name="referrer" content="no-referrer">'
+                   '<meta http-equiv="refresh" content="0;url='+link+'"><title>Creator OS</title>')
+    cleanup=threading.Timer(60,clear_launch_page,args=(server,))
+    cleanup.daemon=True
+    cleanup.start()
+    try:
+        if os.name=="nt":
+            os.startfile(page.name)
+        else:
+            subprocess.Popen(["/usr/bin/xdg-open",page.name],stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    except OSError:
+        raise ValueError("Could not open the board. Check your desktop and default browser.") from None
+
+
 def main():
+    if os.name=="nt":
+        for stream in (sys.stdin,sys.stdout):
+            if stream and not stream.isatty():
+                stream.reconfigure(encoding="utf-8-sig" if stream is sys.stdin else "utf-8")
     ap=argparse.ArgumentParser()
     ap.add_argument("action",choices=["serve","read","writing","packaging"]+sorted(ACTIONS))
     ap.add_argument("--request")
     ap.add_argument("--section",choices=["profile","kit","requests","topics","projects","reviews","ideas"])
     launch=ap.add_mutually_exclusive_group()
-    launch.add_argument("--open",action="store_true",help="Open a private board tab on Mac (default)")
+    launch.add_argument("--open",action="store_true",help="Open a private board tab (default)")
     launch.add_argument("--print-link",action="store_true",help="Print a sensitive launch link instead of opening it")
     ap.add_argument("--port",type=int,default=47836)
     ap.add_argument("--revision",type=int)
@@ -541,16 +590,17 @@ def main():
         server.db=db
         server.token=secrets.token_urlsafe(32)
         link="http://127.0.0.1:"+str(server.server_port)+"/#key="+server.token
-        if a.print_link:
-            print(link,flush=True)
-        else:
-            # Only the local port and a server-generated URL-safe key enter this fixed script.
-            result=subprocess.run(["/usr/bin/osascript","-"], input='open location "'+link+'"\n',
-                                  text=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            if result.returncode:
-                sys.exit("Could not launch the board. Check the default browser and try again.")
-            print("Board opened on port",server.server_port,flush=True)
-        return server.serve_forever()
+        try:
+            if a.print_link:
+                print(link,flush=True)
+            else:
+                open_board(server,link)
+                print("Board started on port",server.server_port,flush=True)
+            server.serve_forever()
+        finally:
+            clear_launch_page(server)
+            server.server_close()
+        return
     if a.action=="read":return print(json.dumps(context(read(db),a.section,a.id),ensure_ascii=False,indent=2))
     if a.action=="packaging":
         d=read(db)

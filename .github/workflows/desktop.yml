@@ -1,0 +1,21 @@
+name: Desktop checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workspace:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -B tests/workspace.py
+      - run: python -B tests/package.py Creator-OS.zip
+      - run: python -B tests/desktop.py Creator-OS.zip

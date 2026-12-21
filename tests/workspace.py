@@ -7,7 +7,7 @@ class Workspace(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.db=Path(tmp.name)/'studio.json'
+        self.db=Path(tmp.name).resolve()/'studio.json'
     def run_action(self,action,key=None,**data):
         return s.commit(self.db,action,key,data,s.read(self.db)['revision'])
     def test_profile(self):
@@ -107,7 +107,7 @@ class Workspace(unittest.TestCase):
         self.assertEqual(item['source'],'Semrush')
 
     def test_legacy(self):
-        d=json.loads((s.BOARD/'sample.json').read_text())
+        d=json.loads((s.BOARD/'sample.json').read_text(encoding="utf-8"))
         d.update(revision=1)
         self.db.write_text(json.dumps(d))
         self.assertFalse(s.read(self.db)['ideas'])
@@ -136,7 +136,7 @@ class Workspace(unittest.TestCase):
         self.assertNotIn(face["file"],json.dumps(a))
         self.assertEqual(len(b["brand"]["assets"]),2)
         self.assertNotIn("SecretCampaign",json.dumps(b))
-        self.assertNotIn("SecretCampaign",(s.brandkit.folder(self.db)/"brand/GUIDE.md").read_text())
+        self.assertNotIn("SecretCampaign",(s.brandkit.folder(self.db)/"brand/GUIDE.md").read_text(encoding="utf-8"))
         self.assertFalse(s.read(self.db.with_name("demo.json"))["kit"]["assets"])
         self.run_action("forget",face["id"])
         self.assertFalse(s.brandkit.location(self.db,face).exists())

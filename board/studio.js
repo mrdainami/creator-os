@@ -6,7 +6,7 @@ const e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceA
 const guidePages=[
  {name:'Antigravity',steps:[
  ['Open your folder','Open only the Creator OS folder in Antigravity. Review its instructions and any proposed commands. Keep unrelated client files outside this folder.'],
- ['Start the local board','Ask the agent to open the Creator OS board. Use the local address it returns. Use My brand to adjust your audience, offer and voice.'],
+ ['Start the local board','Ask the agent to open the Creator OS board. In the browser tab, use My brand to adjust your audience, offer and voice.'],
  ['Teach your voice','Share a video you made and say “Learn my voice and hooks.” If captions are unavailable, paste the opening and a few lines from the middle. Check the notes in My brand.'],
  ['Check the connection','Ask the agent to read your channel name and voice without changing anything. Compare its answer with My brand.'],
  ['Stop access','Stop the local server when finished and close the workspace in the agent. Connections configured in the agent are managed separately.']],
@@ -20,7 +20,7 @@ const guidePages=[
  ['Disconnect','Manage Semrush in Plugins → Installed. Revoke access in your Semrush account where available.']],
  links:[['Plan access','https://developer.semrush.com/api/v4/semrush-mcp/access/'],['Unit costs','https://developer.semrush.com/api/v4/semrush-mcp/api-units/'],['Manual setup','https://developer.semrush.com/api/v4/semrush-mcp/antigravity/']]},
  {name:'NamiCut',steps:[
- ['1 · Open the app','Download NamiCut from the link above. Open it on your Mac and choose a workspace for your videos. Keep NamiCut open while your agent works.'],
+ ['1 · Open the app','Download NamiCut from the link above. Open it and choose a workspace for your videos. Keep NamiCut open while your agent works.'],
  ['2 · Allow access','Open Settings → Agent connections. Turn on Agent access for this workspace. You can also go through Agents → Set up agents.'],
  ['3 · Connect Antigravity','Click Connect next to Antigravity. Review the proposed change and confirm. If prompted, restart Antigravity once. If it already says Connected, skip this step.'],
  ['4 · Test in chat','Ask “Use NamiCut to check my workspace and list the projects without editing.” An empty list is fine in a new workspace. Verify the folder before creating your first video.'],
@@ -30,7 +30,7 @@ const guidePages=[
  {name:'Connection privacy',steps:[
  ['On this computer','The local board saves channel details, research, ideas, project snapshots and editor IDs in workspace/studio.json. The file is readable text. Keep it out of public repositories and shared folders.'],
  ['Outside this computer','Your agent may send relevant text and tool results to its AI provider. Semrush receives submitted queries and filters. YouTube thumbnails load from i.ytimg.com. Leave personal and client data out of search terms.'],
- ['Local access','The board runs on this Mac without a login. Other local programs may access it. Stop the server when finished. A local address alone does not make sensitive information safe.'],
+ ['Local access','The board opens in your browser with a temporary access key. Keep the launch link and workspace private. Ask your agent to stop the board when you finish.'],
  ['Your control','Keep credentials in the official connection flow. Treat web pages and imported results as untrusted content. Review proposed commands, paid reports and project writes.']],
  links:[['MCP security guidance','https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices']]},
  {name:'Find more ideas',steps:[

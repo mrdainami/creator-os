@@ -2,13 +2,13 @@
 
 Find a YouTube idea for your business, write the script in your voice and take it into NamiCut to record and edit. Creator OS is a free folder you open in Antigravity. It includes instructions for your AI agent and a board that opens in your browser.
 
-**[Download Creator OS for Mac (.zip)](https://github.com/mrdainami/creator-os/releases/latest/download/Creator-OS.zip)**
+**[Download Creator OS (.zip)](https://github.com/mrdainami/creator-os/releases/latest/download/Creator-OS.zip)**
 
-You'll need [Antigravity](https://antigravity.google/download/) and [Python 3.9 or newer](https://www.python.org/downloads/macos/). You can start with public YouTube research. Semrush adds Google search data. [NamiCut](https://namicut.tech/) is where you can record and edit. The apps you connect may have separate plans or usage limits.
+You'll need [Antigravity](https://antigravity.google/download/) and [Python 3.9 or newer](https://www.python.org/downloads/). You can start with public YouTube research. Semrush adds Google search data. [NamiCut](https://namicut.tech/) is where you can record and edit. The apps you connect may have separate plans or usage limits.
 
 ## Start here
 
-1. Unzip **Creator-OS.zip**. Move the **Creator OS** folder somewhere private on your Mac.
+1. Unzip **Creator-OS.zip**. Move the **Creator OS** folder somewhere private on your computer.
 2. In Antigravity, open that folder as a local project. Look for **studio.py** and **README.md** at the top level.
 3. Start a new chat and paste this.
 
@@ -35,7 +35,7 @@ Open the **same folder** next time. **My ideas** keeps your saved ideas and proj
 
 Download from this repository. Open only the Creator OS folder. Use a separate folder for each channel. Keep **workspace/** private, including brand photos, project notes, links and research. Keep a private backup before updating. Never post your working folder on GitHub or paste sign-in codes, passwords or API keys into chat.
 
-The board opens on your Mac with a fresh access key each time. Keep its launch link private. Apps with access to your files can still read your workspace. Your agent can share the text and files it reads with its provider. Check the selected workspace, requests for access, costs and destination before approving an action. The board loads YouTube thumbnails from i.ytimg.com. Ask the agent to stop the board when you're done.
+The board opens in your browser with a fresh access key each time. Keep its launch link private. Apps with access to your files can still read your workspace. Your agent can share the text and files it reads with its provider. Check the selected workspace, requests for access, costs and destination before approving an action. The board loads YouTube thumbnails from i.ytimg.com. Ask the agent to stop the board when you're done.
 
 ## Teach your agent how you sound
 
@@ -57,7 +57,7 @@ Saving a request puts it on the board. In the same folder, tell your agent “St
 
 ## Connect NamiCut
 
-1. [Open NamiCut](https://namicut.tech/) to get the Mac app. Open the app and choose a workspace for your videos.
+1. [Open NamiCut](https://namicut.tech/) to get the app. Open the app and choose a workspace for your videos.
 2. Choose **Settings → Agent connections** or **Agents → Set up agents**. Turn on **Agent access**. Keep NamiCut open.
 3. Beside **Antigravity**, click **Connect**, review the change and confirm. Restart Antigravity if prompted. If it says **Connected**, continue to the check below. For another MCP client use **Any other agent → Copy setup** in its MCP settings.
 4. In chat ask “Check my NamiCut workspace and list my projects without changing anything.” Check the folder before asking for a draft. If it fails, check the active workspace, access switch and connection, then restart your agent.
@@ -87,9 +87,9 @@ If tools are missing, check Remote, then reopen your project in a fresh chat and
 
 ## Local controls
 
-The agent can run these for you from this folder.
+The agent can run these for you from this folder. On Windows, use `py -3` or `python` in place of `python3`. Use a desktop session with a default browser.
 
-- `python3 studio.py serve --open` opens the board in a private session on your Mac. If the port is busy add `--port 0`. Stop your server with Ctrl+C.
+- `python3 studio.py serve --open` opens the board in a private session on your computer. If the port is busy add `--port 0`. Stop your server with Ctrl+C.
 - `python3 studio.py serve --open --demo --port 0` opens a separate Shop Studio example. Use `--demo` for its CLI commands too. No paid search is needed.
 - `python3 studio.py read` shows setup status and counts. One channel per folder. Keep your existing workspace when updating the starter.
 
